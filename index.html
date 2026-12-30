@@ -8,11 +8,20 @@
 <style>
 :root{--ink:#49351d;--gold:#d99a20;--cream:#fff9e9}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#fff9e9,#ffe9a8 55%,#fff4d2);background-size:34px 34px,auto}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff 0 2px,transparent 3px),radial-gradient(circle at 80% 28%,#f5c94b55 0 2px,transparent 4px),linear-gradient(145deg,#fff9e9,#ffe9a8 55%,#fff4d2);background-size:34px 34px,48px 48px,auto;overflow-x:hidden}
 main{width:min(920px,92%);margin:auto;padding:58px 0 46px;text-align:center}
 .sun{font-size:48px;filter:drop-shadow(0 5px 12px #e5b74b66)}
-h1{font-size:clamp(2.2rem,7vw,4rem);margin:12px 0;color:#8b5b13}
-.intro{font-size:1.1rem;line-height:1.7;max-width:620px;margin:0 auto 34px;color:#70552e}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:35px 22px 32px;margin:0 auto 34px;border:1px solid #f2c8d9;border-radius:30px;background:linear-gradient(135deg,#ffffffb8,#ffd9e8a8);box-shadow:0 18px 48px #d99a2030,inset 0 0 35px #fff9}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#e9b52e;text-shadow:0 0 14px #f2c64b;animation:twinkle 2.5s ease-in-out infinite;z-index:-1}
+.hero:before{top:18%;left:9%;font-size:28px}.hero:after{right:10%;bottom:18%;font-size:22px;animation-delay:1s}
+.heart{position:relative;width:76px;height:76px;margin:0 auto 17px;background:#f49abaaa;transform:rotate(-45deg);border-radius:9px;box-shadow:0 0 28px #ee8dbb99;animation:heartbeat 2s ease-in-out infinite}
+.heart:before,.heart:after{content:"";position:absolute;width:76px;height:76px;background:#f49abaaa;border-radius:50%}.heart:before{top:-38px;left:0}.heart:after{left:38px;top:0}
+.heart span{position:absolute;z-index:2;inset:0;display:grid;place-items:center;transform:rotate(45deg);font-size:30px;color:#fff;text-shadow:0 2px 8px #c95c8d}
+h1{font-size:clamp(2.2rem,7vw,4rem);margin:12px 0;color:#8b5b13;text-shadow:0 3px 18px #f4d77a88}
+.promise{font-size:clamp(1.2rem,3.8vw,1.7rem);font-weight:bold;line-height:1.5;color:#a94f78;max-width:700px;margin:16px auto 12px;text-shadow:0 2px 12px #fff}
+.intro{font-size:1.1rem;line-height:1.7;max-width:620px;margin:0 auto;color:#70552e}
+@keyframes heartbeat{0%,100%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.09)}}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;text-align:left}
 .card{background:#ffffffd9;border:1px solid #f0d69a;border-radius:22px;padding:22px;box-shadow:0 12px 30px #8d64151a;display:flex;flex-direction:column;min-height:190px;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-5px);box-shadow:0 18px 34px #8d64152b}
@@ -31,9 +40,13 @@ footer{margin-top:38px;color:#8a714a;font-size:.95rem}
 </head>
 <body>
 <main>
-<div class="sun">🌻</div>
+<section class="hero" aria-label="Un mensaje de amor para Alanís">
+<div class="heart"><span>♥</span></div>
+<div class="sun">🌻 ✨ 🌻</div>
 <h1>Para mi novia, Alanís</h1>
+<div class="promise">Pase lo que pase, nunca te abandonaré, mi vida. 💗</div>
 <div class="intro">Preparé este pequeño rincón para ti. Cada botón abre una sorpresa diferente, hecha con mucho cariño. Elige la que quieras explorar. 💛</div>
+</section>
 <section class="grid" aria-label="Sorpresas para Alanís">
 <article class="card"><span class="num">01 · UN MENSAJE</span><h2>Eres la que amo ❤️</h2><p>Un detalle para recordarte lo especial que eres.</p><a href="./Eres%20la%20que%20amo.html">Abrir sorpresa</a></article>
 <article class="card"><span class="num">02 · FLORES</span><h2>Flores amarillas 🌼</h2><p>Un pequeño jardín amarillo dedicado a ti.</p><a href="./Flores%20amarillas%2021%20de%20septiembre%21%21.html">Ver las flores</a></article>
